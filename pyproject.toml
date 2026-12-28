@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "council"
+version = "0.2.0"
+description = "Claude, Gemini and local Ollama models answering together"
+requires-python = ">=3.11"
+dependencies = [
+  "claude-agent-sdk>=0.2.205",
+  "google-genai>=3.12,<4",
+  "httpx>=0.28",
+  "keyring>=25",
+  "pillow>=11",
+  "pypdfium2>=5",
+  "openpyxl>=3.1",
+  "fastapi>=0.115",
+  "uvicorn>=0.34",
+  "tzdata",
+  "pywebview>=6.2,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=1", "python-docx>=1.1", "python-pptx>=1", "reportlab>=4"]
+
+[project.scripts]
+council = "council.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["council*"]
+
+[tool.setuptools.package-data]
+council = ["web/**/*", "council.ico"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
